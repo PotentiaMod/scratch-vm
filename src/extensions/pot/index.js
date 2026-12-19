@@ -142,14 +142,6 @@ class PotetentiaModExtraBlocks {
                     }
                 },
 				
-				// Get Project JSON
-			{
-            opcode: "getProjectJSON",
-            blockType: BlockType.REPORTER,
-            text: 'Get project JSON',
-          },
-				
-				
 				// Load Project from JSON
                 {
                     opcode: 'loadProjectFromJSON',
@@ -464,10 +456,6 @@ timesStarted() {
 	
 	loadProjectFromJSON (args) {
         Scratch.vm.loadProject(args.JSON);
-    }
-	
-	getProjectJSON() {
-      return Scratch.vm.toJSON();
     }
 
     // Save project with custom filename and format
