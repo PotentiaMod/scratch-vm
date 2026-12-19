@@ -97,6 +97,7 @@ class PotetentiaModExtraBlocks {
                         }
                     }
                 },
+				
 				//stolen from CattyMod
                {
                     opcode: 'getColorTheme',
@@ -107,6 +108,7 @@ class PotetentiaModExtraBlocks {
                     }),
                     blockType: BlockType.REPORTER
                 },
+				
                 {
                     opcode: 'getGUITheme',
                     text: formatMessage({
@@ -116,6 +118,7 @@ class PotetentiaModExtraBlocks {
                     }),
                     blockType: BlockType.REPORTER
                 },
+				
 				{
                     opcode: 'getBlockTheme',
                     text: formatMessage({
@@ -124,6 +127,58 @@ class PotetentiaModExtraBlocks {
                         description: 'Block that returns the current block theme'
                     }),
                     blockType: BlockType.REPORTER
+                },
+				
+				// Load Project from URL
+                {
+                    opcode: 'loadProjectFromURL',
+                    text: 'Load Project from URL [URL]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        URL: {
+                            type: ArgumentType.STRING,
+                            defaultValue: 'https://potentiamod.github.io/packager/example.sb3'
+                        }
+                    }
+                },
+				
+				// Get Project JSON
+			{
+            opcode: "getProjectJSON",
+            blockType: BlockType.REPORTER,
+            text: 'Get project JSON',
+          },
+				
+				
+				// Load Project from JSON
+                {
+                    opcode: 'loadProjectFromJSON',
+                    text: 'Load Project from JSON [JSON]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        JSON: {
+                            type: ArgumentType.STRING,
+                            defaultValue: ''
+                        }
+                    }
+                },
+				
+				// Save Project
+                {
+                    opcode: 'saveProject',
+                    text: 'Save Project as [NAME].[FORMAT]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        NAME: {
+                            type: ArgumentType.STRING,
+                            defaultValue: 'project'
+                        },
+                        FORMAT: {
+                            type: ArgumentType.STRING,
+                            menu: 'saveFormat',
+                            defaultValue: 'pot'
+                        }
+                    }
                 }
             ],
 
@@ -175,6 +230,34 @@ class PotetentiaModExtraBlocks {
                             text: 'none',
                             value: 'none'
                         }
+                    ],
+                    acceptReporters: true
+                },
+				saveFormat: {
+                    items: [
+                        { text: 'pot', value: 'pot' },
+                        { text: 'gaia', value: 'gaia' },
+                        { text: 'sb3', value: 'sb3' },
+                        { text: 'cmp', value: 'cmp' },
+                        { text: 'mwp', value: 'mwp' },
+                        { text: 'dbp', value: 'dbp' },
+                        { text: 'torch', value: 'torch' },
+                        { text: 'tbp', value: 'tbp' },
+                        { text: 'rj', value: 'rj' },
+                        { text: 'pmp', value: 'pmp' },
+                        { text: 'snail', value: 'snail' },
+                        { text: 'dino', value: 'dino' },
+                        { text: 'arkide', value: 'arkide' },
+                        { text: 'electra', value: 'electra' },
+                        { text: 'coffee', value: 'coffee' },
+                        { text: 'bm', value: 'bm' },
+                        { text: 'ich', value: 'ich' },
+                        { text: 'zinc', value: 'zinc' },
+                        { text: 'cw', value: 'cw' },
+                        { text: 'falcon', value: 'falcon' },
+                        { text: 'zip', value: 'zip' },
+                        { text: 'Current Format', value: 'current' },
+                        { text: 'Ask User', value: 'custom' }
                     ],
                     acceptReporters: true
                 }
@@ -362,6 +445,103 @@ timesStarted() {
         return 'Original';
     }
 	
+// Project URL helpers
+
+    loadProjectFromURL (args) {
+        const projectURL = Cast.toString(args.URL).trim();
+
+        if (!projectURL) return;
+
+        const url = new URL(window.location.href);
+
+        url.search = '';
+        url.hash = '';
+
+        url.searchParams.set('project_url', projectURL);
+
+        window.location.assign(url.toString());
+    }
+	
+	loadProjectFromJSON (args) {
+        Scratch.vm.loadProject(args.JSON);
+    }
+	
+	getProjectJSON() {
+      return Scratch.vm.toJSON();
+    }
+
+    // Save project with custom filename and format
+
+    async saveProject (args) {
+        try {
+            const vm = window.vm || window.Scratch?.vm;
+
+            if (!vm) {
+                throw new Error('Open the Scratch editor first!');
+            }
+
+            let name = Cast.toString(args.NAME).trim() || 'project';
+            let format = Cast.toString(args.FORMAT).trim().toLowerCase() || 'pot';
+
+            // Current Format
+            if (format === 'current') {
+                format = localStorage.getItem('potentiamod:saveFileType') || 'pot';
+                format = format.trim().toLowerCase();
+            }
+
+            // Custom Format
+            if (format === 'custom') {
+                const customFormat = prompt(
+                    'Enter a file extension (without the .):',
+                    localStorage.getItem('potentiamod:saveFileType') || 'pot'
+                );
+
+                // Cancel if user presses Cancel
+                if (customFormat === null) return;
+
+                format = customFormat.trim().replace(/^\.+/, '').toLowerCase();
+
+                // Validate extension
+                if (!/^[a-z0-9_-]+$/i.test(format)) {
+                    alert('Invalid file extension!');
+                    return;
+                }
+
+                // Store custom format
+                localStorage.setItem('potentiamod:saveFileType', format);
+            }
+
+            // Validate Current Format too
+            if (!/^[a-z0-9_-]+$/i.test(format)) {
+                format = 'pot';
+            }
+
+            // Remove existing extension from name
+            name = name.replace(/\.[^/.]+$/, '');
+
+            // Clean invalid filename characters
+            name = name.replace(/[<>:"/\\|?*\x00-\x1F]/g, '_');
+
+            // Get project data
+            const data = await vm.saveProjectSb3();
+
+            const blob = new Blob([data], {
+                type: 'application/octet-stream'
+            });
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+
+            a.href = url;
+            a.download = `${name}.${format}`;
+            a.click();
+
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        } catch (e) {
+            alert('Save failed: ' + e.message);
+        }
+    }
 }
 
 module.exports = PotetentiaModExtraBlocks;

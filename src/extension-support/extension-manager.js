@@ -33,6 +33,8 @@ const defaultBuiltinExtensions = {
     // tw: core extension
     tw: () => require('../extensions/tw'),
     potentia: () => require('../extensions/pot'),
+	// hmm... must be a pibby glitch
+    jwKylomask: () => require("../extensions/jwKylomask"),
 		
     appmaker: () => require('../extensions/potentia_appmaker'),
     server: () => require('../extensions/potentia_server'),
