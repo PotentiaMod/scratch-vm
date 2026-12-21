@@ -13,6 +13,14 @@ const Swal = require('sweetalert2');
 // PotentiaMod icon
 const iconURI = "https://potentiamod.github.io/images/logo.png";
 
+function setAccent(accent = null) {
+         if (accent) {
+          const theme = {};
+          theme.accent = accent;
+          localStorage.setItem('tw:theme', JSON.stringify(theme));
+        }
+      }
+
 /**
  * Class for TurboWarp blocks
  * @constructor
@@ -171,6 +179,19 @@ class PotetentiaModExtraBlocks {
                             defaultValue: 'pot'
                         }
                     }
+                },
+				// Set Presets
+                {
+                    opcode: 'setPresets',
+                    text: 'Set Presets [PRESETS]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        PRESETS: {
+                            type: ArgumentType.STRING,
+                            menu: 'presets',
+                            defaultValue: 'potentiamod'
+                        }
+                    }
                 }
             ],
 
@@ -250,6 +271,22 @@ class PotetentiaModExtraBlocks {
                         { text: 'zip', value: 'zip' },
                         { text: 'Current Format', value: 'current' },
                         { text: 'Ask User', value: 'custom' }
+                    ],
+                    acceptReporters: true
+                },
+				presets: {
+                    items: [
+                        { text: 'PotentiaMod', value: 'potentiamod' },
+                        { text: 'GaiaMod', value: 'gaiamod' },
+                        { text: 'TurboWarp', value: 'turbowarp' },
+                        { text: 'CattyMod', value: 'cattymod' },
+                        { text: 'MistWarp', value: 'mistwarp' },
+                        { text: 'ThunderBlocks', value: 'thunderblocks' },
+                        { text: 'PenguinMod', value: 'penguinmod' },
+                        { text: 'Snail IDE', value: 'snailide' },
+                        { text: 'DinosaurMod', value: 'dinosaurmod' },
+                        { text: 'ElectraMod', value: 'electramod' },
+                         { text: 'Ark IDE', value: 'arkide' }
                     ],
                     acceptReporters: true
                 }
@@ -456,6 +493,143 @@ timesStarted() {
 	
 	loadProjectFromJSON (args) {
         Scratch.vm.loadProject(args.JSON);
+    }
+	
+	 setPresets(args, util) {
+            let preset = Cast.toString(args.PRESETS).trim().toLowerCase() || 'potentiamod';
+
+            // PotentiaMod
+            if (preset === 'potentiamod') {
+				setAccent("indigo");
+                localStorage.setItem('potentiamod:saveFileType', 'pot');
+                localStorage.setItem('potentiamod:stageSize', '640x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:htmlpicker', 'true');
+                localStorage.setItem('potentiamod:customDefaultProject', '1390757299');
+                localStorage.setItem('potentiamod:studioview', '51729513');
+                localStorage.setItem('potentiamod:customName', 'PotentiaMod');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+           // GaiaMod
+            if (preset === 'gaiamod') {
+				setAccent("gaia");
+                localStorage.setItem('potentiamod:saveFileType', 'gaia');
+                localStorage.setItem('potentiamod:stageSize', '640x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1450816619');
+                localStorage.setItem('potentiamod:customName', 'GaiaMod');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// TurboWarp
+            if (preset === 'turbowarp') {
+				setAccent("red");
+                localStorage.setItem('potentiamod:saveFileType', 'sb3');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1051157469');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'TurboWarp');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// CattyMod
+            if (preset === 'cattymod') {
+				setAccent("blue");
+                localStorage.setItem('potentiamod:saveFileType', 'cmp');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Middle');
+                localStorage.setItem('potentiamod:customDefaultProject', '1450804148');
+                localStorage.setItem('potentiamod:studioview', '51500179');
+                localStorage.setItem('potentiamod:customName', 'CattyMod');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// MistWarp
+            if (preset === 'mistwarp') {
+				setAccent("mistwarp");
+                localStorage.setItem('potentiamod:saveFileType', 'mwp');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Middle');
+                localStorage.setItem('potentiamod:customDefaultProject', '1450642578');
+                localStorage.setItem('potentiamod:studioview', '50866201');
+                localStorage.setItem('potentiamod:customName', 'MistWarp');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// ThunderBlocks
+            if (preset === 'thunderblocks') {
+				setAccent("thunderblocks");
+                localStorage.setItem('potentiamod:saveFileType', 'sb3');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1051157469');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'ThunderBlocks');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// PenguinMod
+            if (preset === 'penguinmod') {
+				setAccent("cyan");
+                localStorage.setItem('potentiamod:saveFileType', 'pmp');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1034321129');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'PenguinMod');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// Snail IDE
+            if (preset === 'snailide') {
+				setAccent("fuchsia");
+                localStorage.setItem('potentiamod:saveFileType', 'snail');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1254393692');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'Snail IDE');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// DinosaurMod
+            if (preset === 'dinosaurmod') {
+				setAccent("lime");
+                localStorage.setItem('potentiamod:saveFileType', 'dino');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1450805204');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'DinosaurMod');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// ElectraMod
+            if (preset === 'electramod') {
+				setAccent("corrupted");
+                localStorage.setItem('potentiamod:saveFileType', 'electra');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1450806572');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'ElectraMod');
+                window.onbeforeunload = null;
+                location.reload();
+            }
+			// Ark IDE
+            if (preset === 'arkide') {
+				setAccent("serene");
+                localStorage.setItem('potentiamod:saveFileType', 'arkide');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
+                localStorage.setItem('potentiamod:navPos', 'Left');
+                localStorage.setItem('potentiamod:customDefaultProject', '1450805753');
+                localStorage.setItem('potentiamod:studioview', '27205657');
+                localStorage.setItem('potentiamod:customName', 'Ark IDE');
+                window.onbeforeunload = null;
+                location.reload();
+            }
     }
 
     // Save project with custom filename and format
