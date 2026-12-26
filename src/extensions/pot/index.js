@@ -20,6 +20,30 @@ function setAccent(accent = null) {
           localStorage.setItem('tw:theme', JSON.stringify(theme));
         }
       }
+	  
+	  function setGui(gui = null) {
+         if (gui) {
+          const theme = {};
+          theme.gui = gui;
+          localStorage.setItem('tw:theme', JSON.stringify(theme));
+        }
+      }
+	  
+	  function setBlocks(blocks = null) {
+         if (blocks) {
+          const theme = {};
+          theme.blocks = blocks;
+          localStorage.setItem('tw:theme', JSON.stringify(theme));
+        }
+      }
+	  
+	  function clearPresetSettingsExceptProtectedKeys() {
+        // Presets must never modify these user preferences.
+        const protectedKeys = new Set(["potentiamod:closedNews", "potentiamod:preferences", "tw:addons", "tw:library-favorites:extensionLibrary", "potentiamod:extension-packs", "potentiamod:individual-extensions", "potentiamod:extension-pack-cache"]);
+        Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
+          .filter(key => key && !protectedKeys.has(key))
+          .forEach(key => localStorage.removeItem(key));
+      }
 
 /**
  * Class for TurboWarp blocks
@@ -137,6 +161,84 @@ class PotetentiaModExtraBlocks {
                     blockType: BlockType.REPORTER
                 },
 				
+				// Set Custom Name
+                {
+                    opcode: 'setCustomName',
+                    text: 'Set Custom Name [NAME]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        NAME: {
+                            type: ArgumentType.STRING,
+                            defaultValue: 'PotentiaMod'
+                        }
+                    }
+                },
+				
+				// Set Nav Position
+                {
+                    opcode: 'setNavPos',
+                    text: 'Set Navigation Postition [POSITION]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        POSITION: {
+                            type: ArgumentType.STRING,
+                            defaultValue: 'Left',
+							menu: 'navPos'
+                        }
+                    }
+                },
+				
+				// Set Studio View
+                {
+                    opcode: 'setStudioView',
+                    text: 'Set Studio View [VIEW]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        VIEW: {
+                            type: ArgumentType.STRING,
+                            defaultValue: '51729513'
+                        }
+                    }
+                },
+				
+				// Set Custom Project
+                {
+                    opcode: 'setCustomProject',
+                    text: 'Set Custom Project [PROJ]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        PROJ: {
+                            type: ArgumentType.STRING,
+                            defaultValue: '432688418'
+                        }
+                    }
+                },
+				
+				// Set Themes
+                {
+                    opcode: 'setTheme',
+                    text: 'Set Theme Colors [ACCENTS] [GUIS] [BLOCK]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        ACCENTS: {
+                            type: ArgumentType.STRING,
+                            menu: 'accents',
+                            defaultValue: 'indigo'
+                        },
+						GUIS: {
+                            type: ArgumentType.STRING,
+                            menu: 'gui',
+                            defaultValue: 'light'
+                        },
+						BLOCK: {
+                            type: ArgumentType.STRING,
+                            menu: 'blocks',
+                            defaultValue: 'three'
+                        }
+                    }
+                },
+				
+				
 				// Load Project from URL
                 {
                     opcode: 'loadProjectFromURL',
@@ -246,6 +348,23 @@ class PotetentiaModExtraBlocks {
                     ],
                     acceptReporters: true
                 },
+				navPos: {
+                    items: [
+                        {
+                            text: 'Left',
+                            value: 'Left'
+                        },
+						{
+                            text: 'Right',
+                            value: 'Right'
+                        },
+						{
+                            text: 'Middle',
+                            value: 'Middle'
+                        }
+                    ],
+                    acceptReporters: true
+                },
 				saveFormat: {
                     items: [
                         { text: 'pot', value: 'pot' },
@@ -271,6 +390,84 @@ class PotetentiaModExtraBlocks {
                         { text: 'zip', value: 'zip' },
                         { text: 'Current Format', value: 'current' },
                         { text: 'Ask User', value: 'custom' }
+                    ],
+                    acceptReporters: true
+                },
+				accents: {
+                    items: [
+                        { text: 'Indigo', value: 'indigo' },
+                        { text: 'Magenta', value: 'magenta' },
+                        { text: 'Pink', value: 'pink' },
+                        { text: 'Orange', value: 'orange' },
+                        { text: 'Yellow', value: 'yellow' },
+                        { text: 'Green', value: 'green' },
+                        { text: 'Red', value: 'red' },
+                        { text: 'Purple', value: 'purple' },
+                        { text: 'Blue', value: 'blue' },
+                        { text: 'Electric Blue', value: 'thunderblocks' },
+                        { text: 'Orchid', value: 'mistwarp' },
+                        { text: 'Cyan', value: 'cyan' },
+                        { text: 'Lime', value: 'lime' },
+                        { text: 'Fuchsia', value: 'fuchsia' },
+                        { text: 'Serene Blue', value: 'serene' },
+                        { text: 'Corrupted Blue', value: 'corrupted' },
+                        { text: 'Gaia Blue', value: 'gaia' },
+                        { text: 'Rotur', value: 'rotur' },
+                        { text: 'AstraEditor', value: 'astraeditor' },
+                        { text: '02Engine', value: 'ztengine' },
+                        { text: 'Miku Green', value: 'miku' },
+                        { text: 'Tianyi Blue', value: 'ty' },
+                        { text: 'CE Pink', value: 'cyexp' },
+                        { text: 'Oubi', value: 'oubi' },
+                        { text: 'OmniMax Blue', value: 'omnimax' },
+                        { text: 'Cotton Candy', value: 'cottoncandy' },
+                        { text: 'Hot Fuse', value: 'hfse' },
+                        { text: 'Nitro Fire', value: 'nitro' },
+                        { text: 'Asexual', value: 'ace' },
+                        { text: 'Aurora', value: 'aurora' },
+                        { text: 'Bisexual', value: 'bi' },
+                        { text: 'Cherry', value: 'cherry' },
+                        { text: 'Coral', value: 'coral' },
+                        { text: 'Cosmic', value: 'cosmic' },
+                        { text: 'Fire', value: 'fire' },
+                        { text: 'Forest', value: 'Forest' },
+                        { text: 'Gay', value: 'Gay' },
+                        { text: 'Honey', value: 'honey' },
+                        { text: 'Lavender', value: 'lavender' },
+                        { text: 'Lesbian', value: 'lesbian' },
+                        { text: 'Matrix', value: 'matrix' },
+                        { text: 'Mint', value: 'mint' },
+                        { text: 'Nebula', value: 'nebula' },
+                        { text: 'Nonbinary', value: 'nonbinary' },
+                        { text: 'Ocean', value: 'ocean' },
+                        { text: 'Pansexual', value: 'pan' },
+                        { text: 'Sky', value: 'sky' },
+                        { text: 'Sunset', value: 'sunset' },
+                        { text: 'Trans', value: 'trans' },
+                        { text: 'Vaporwave', value: 'vaporwave' },
+                        { text: 'Rainbow', value: 'rainbow' }
+                    ],
+                    acceptReporters: true
+                },
+				gui: {
+                    items: [
+                        { text: 'Light', value: 'light' },
+                        { text: 'Dark', value: 'dark' },
+                        { text: 'PotentiaMod Light', value: 'pot-white' },
+                        { text: 'PotentiaMod Dark', value: 'pot-black' },
+                        { text: 'Genesis Light', value: 'genesis-white' },
+                        { text: 'Genesis Dark', value: 'genesis-black' },
+                        { text: 'Midnight', value: 'midnight' },
+                        { text: 'CattyMod Midnight', value: 'catty-midnight' },
+                        { text: 'High-Contrast', value: 'high-contrast' }
+                    ],
+                    acceptReporters: true
+                },
+				blocks: {
+                    items: [
+                        { text: 'Original', value: 'three' },
+                        { text: 'Dark (Beta)', value: 'blackbeta' },
+                        { text: 'High-Contrast', value: 'highcontrasted' }
                     ],
                     acceptReporters: true
                 },
@@ -495,14 +692,45 @@ timesStarted() {
         Scratch.vm.loadProject(args.JSON);
     }
 	
+	setCustomName (args) {
+        localStorage.setItem('potentiamod:customName', (args.NAME));
+        window.onbeforeunload = null;
+        location.reload();
+    }
+	
+	setStudioView (args) {
+        localStorage.setItem('potentiamod:studioview', (args.VIEW));
+        window.onbeforeunload = null;
+        location.reload();
+    }
+	
+	setCustomProject (args) {
+        localStorage.setItem('potentiamod:customDefaultProject', (args.PROJ));
+        window.onbeforeunload = null;
+        location.reload();
+    }
+	
+	setNavPos (args) {
+        localStorage.setItem('potentiamod:navPos', (args.POSITION));
+        window.onbeforeunload = null;
+        location.reload();
+    }
+	
+	setTheme (args) {
+		localStorage.setItem('tw:theme', '{"accent":"'+(args.ACCENTS)+'","gui":"'+(args.GUIS)+'","blocks":"'+(args.BLOCK)+'"}');
+        window.onbeforeunload = null;
+        location.reload();
+    }
+		
 	 setPresets(args, util) {
             let preset = Cast.toString(args.PRESETS).trim().toLowerCase() || 'potentiamod';
 
             // PotentiaMod
             if (preset === 'potentiamod') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("indigo");
                 localStorage.setItem('potentiamod:saveFileType', 'pot');
-                localStorage.setItem('potentiamod:stageSize', '640x360');
+                localStorage.setItem('potentiamod:stageSize', '480x360');
                 localStorage.setItem('potentiamod:navPos', 'Left');
                 localStorage.setItem('potentiamod:htmlpicker', 'true');
                 localStorage.setItem('potentiamod:customDefaultProject', '1390757299');
@@ -513,6 +741,7 @@ timesStarted() {
             }
            // GaiaMod
             if (preset === 'gaiamod') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("gaia");
                 localStorage.setItem('potentiamod:saveFileType', 'gaia');
                 localStorage.setItem('potentiamod:stageSize', '640x360');
@@ -524,6 +753,7 @@ timesStarted() {
             }
 			// TurboWarp
             if (preset === 'turbowarp') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("red");
                 localStorage.setItem('potentiamod:saveFileType', 'sb3');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -536,6 +766,7 @@ timesStarted() {
             }
 			// CattyMod
             if (preset === 'cattymod') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("blue");
                 localStorage.setItem('potentiamod:saveFileType', 'cmp');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -548,6 +779,7 @@ timesStarted() {
             }
 			// MistWarp
             if (preset === 'mistwarp') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("mistwarp");
                 localStorage.setItem('potentiamod:saveFileType', 'mwp');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -560,6 +792,7 @@ timesStarted() {
             }
 			// ThunderBlocks
             if (preset === 'thunderblocks') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("thunderblocks");
                 localStorage.setItem('potentiamod:saveFileType', 'sb3');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -572,6 +805,7 @@ timesStarted() {
             }
 			// PenguinMod
             if (preset === 'penguinmod') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("cyan");
                 localStorage.setItem('potentiamod:saveFileType', 'pmp');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -584,6 +818,7 @@ timesStarted() {
             }
 			// Snail IDE
             if (preset === 'snailide') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("fuchsia");
                 localStorage.setItem('potentiamod:saveFileType', 'snail');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -596,6 +831,7 @@ timesStarted() {
             }
 			// DinosaurMod
             if (preset === 'dinosaurmod') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("lime");
                 localStorage.setItem('potentiamod:saveFileType', 'dino');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -608,6 +844,7 @@ timesStarted() {
             }
 			// ElectraMod
             if (preset === 'electramod') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("corrupted");
                 localStorage.setItem('potentiamod:saveFileType', 'electra');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
@@ -620,6 +857,7 @@ timesStarted() {
             }
 			// Ark IDE
             if (preset === 'arkide') {
+				clearPresetSettingsExceptProtectedKeys();
 				setAccent("serene");
                 localStorage.setItem('potentiamod:saveFileType', 'arkide');
                 localStorage.setItem('potentiamod:stageSize', '480x360');
